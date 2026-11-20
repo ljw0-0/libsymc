@@ -1,0 +1,2 @@
+# libsymc
+Symbolic computing
