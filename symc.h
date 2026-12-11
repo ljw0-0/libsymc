@@ -6,10 +6,6 @@
 extern "C" {
 #endif
 
-/* ------ ERRNO ------ */
-
-extern int libsymc_errno;
-
 /* ------ CONSTANT ------ */
 
 extern unsigned int libsymc_expr_zero;
@@ -22,7 +18,7 @@ extern unsigned int libsymc_expr_nan;
 
 /* ------ EXPR ------ */
 
-typedef unsigned int *expr_t;
+typedef const unsigned int *expr_t;
 
 #define EXPR_FMT_BITS 4
 
@@ -34,6 +30,7 @@ enum {
     EXPR_NINF,
     EXPR_CINF,
     EXPR_NAN,
+    EXPR_SYMBOL,
     EXPR_INTEGER,
     EXPR_RATIONAL,
     EXPR_ADD,
@@ -45,6 +42,7 @@ enum {
 
 enum {
     EXPR_SINGLETON,
+    EXPR_STRING,
     EXPR_MPZ,
     EXPR_MPQ,
     EXPR_UNARY,
@@ -60,7 +58,11 @@ enum {
 #define expr_format(ex)  expr_label_format(*(ex))
 #define expr_type(ex)    expr_label_type(*(ex))
 
+#define expr_is_singleton(ex)  (expr_format(ex) == EXPR_SINGLETON)
+
 /* memory */
+
+expr_t expr_assign(expr_t ex);
 
 void expr_clear(expr_t ex);
 
@@ -80,8 +82,19 @@ expr_t expr_ui(limb_t d);
 expr_t expr_lmpz(const lmpz_t z);
 expr_t expr_lmpq(const lmpq_t q);
 
-/* Returns a heap-allocated string; the caller must free it. */
-char *expr_get_str(expr_t ex);
+expr_t expr_ui_frac(limb_t p, limb_t q);
+expr_t expr_si_frac(slimb_t p, limb_t q);
+
+expr_t expr_symbol(const char *c);
+
+/* Returns the length of string. */
+size_t expr_get_str_len(expr_t ex);
+/* If c is NULL, returns a heap-allocated string; otherwise writes to and returns c. */
+char *expr_get_str(char *c, expr_t ex);
+
+expr_t expr_add(expr_t x, expr_t y);
+expr_t expr_add_n(size_t n, expr_t *args);
+expr_t expr_add_args(expr_t ex, ...);
 
 #ifdef __cplusplus
 }

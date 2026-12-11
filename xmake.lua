@@ -28,6 +28,7 @@ target("symc")
             target:add("packages", "lmp")
         else
             -- install 模式：手动指定头文件、库目录和链接库
+            target:add("rpathdirs", path.join(lmp_path, "lib"))
             target:add("includedirs", path.join(lmp_path, "include"))
             target:add("linkdirs", path.join(lmp_path, "lib"))
             target:add("links", "lmp")

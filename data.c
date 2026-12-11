@@ -1,7 +1,5 @@
 #include "symc.h"
 
-int libsymc_errno = 0;
-
 #define single(nm, tp) unsigned int libsymc_expr_##nm = expr_label_make(EXPR_##tp, EXPR_SINGLETON);
 
 single(zero, ZERO)
